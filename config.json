@@ -1,0 +1,15 @@
+{
+    "printer_ip":  "http://serwer-zpl:5000/print",
+    "autostart_local_server":  true,
+    "enforce_allowed_ips":  false,
+    "zebra_ip":  "192.168.2.109",
+    "zebra_port":  9100,
+    "printer_socket_timeout":  4.0,
+    "bind_host":  "0.0.0.0",
+    "bind_port":  5000,
+    "trust_x_forwarded_for":  false,
+    "allow_get_print":  true,
+    "cors_allowed_origins":  [
+
+                             ]
+}
