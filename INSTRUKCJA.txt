@@ -1,7 +1,0 @@
-1. WŁACZYĆ DRUKARKĘ ZEBRA
-2. UPEWNIĆ SIĘ ŻE DRUKARKA JEST PODŁĄCZONA DO SIECI
-3. OTWORZYĆ PLIK URUCHOM.bat
-4. Zezwolić i potwierdzić wszystkie wyskakujące okna
-5. Jeżeli ip drukarki zebra jest INNE niż domyślne (widoczne po otwarciu URUCHOM.bat) to wprowadzić i kliknąć ENTER
-
-GOTOWE! MOŻNA DRUKOWAĆ

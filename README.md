@@ -9,21 +9,26 @@ Projekt upraszcza drukowanie etykiet w sieci lokalnej: komputery klienckie nie m
 ## Jak to działa
 
 - `server.exe` działa na komputerze-serwerze i nasłuchuje na `0.0.0.0:5000`.
-- Drukarka Zebra jest wskazana w `config.json` przez `zebra_ip` i `zebra_port`, obecnie `192.168.2.109:9100`.
-- Komputery klienckie wysyłają żądanie do `http://serwer-zpl:5000/print`.
+- Drukarka Zebra jest wskazana w `config.json` przez `zebra_ip` i `zebra_port`, obecnie `192.168.2.109:9100`. Wartości mogą być zmienione poprzez CLI podczas uruchamiania programu.
+- Komputery klienckie wysyłają żądanie do `http://localhost:5000/print`.
 - Jeśli włączona jest kontrola dostępu, klient musi znajdować się na liście w `allowed_ips.json`.
 
-## Uruchomienie
+## INSTRUKCJA
 
-1. Skopiuj cały folder projektu na komputer, który ma działać jako serwer druku.
-2. Uruchom `START_SERWER.bat`.
-3. Sprawdź lokalnie działanie serwera pod adresem `http://127.0.0.1:5000/health`.
+1. WŁACZYĆ DRUKARKĘ ZEBRA
+2. UPEWNIĆ SIĘ ŻE DRUKARKA JEST PODŁĄCZONA DO SIECI
+3. POBRAĆ I WYPAKOWAĆ SERWER-ZPL.zip
+4. OTWORZYĆ PLIK URUCHOM.bat
+5. Zezwolić i potwierdzić wszystkie wyskakujące okna
+6. Jeżeli ip drukarki zebra lub jej port jest INNY niż domyślny (widoczny po otwarciu URUCHOM.bat) to wprowadzić i kliknąć ENTER
 
-## Konfiguracja
+GOTOWE! MOŻNA DRUKOWAĆ
+
+## Konfiguracja (ZAAWANSOWANE)
 
 Konfiguracja znajduje się w pliku `config.json`.
 
-### Kluczowe pola
+### Kluczowe pola konfiguracji config.json
 
 | Pole | Znaczenie |
 |---|---|
@@ -35,28 +40,3 @@ Konfiguracja znajduje się w pliku `config.json`.
 | `bind_host` | Interfejs nasłuchu serwera, obecnie `0.0.0.0`.|
 | `bind_port` | Port HTTP serwera, obecnie `5000`.|
 
-## Dostęp z innych komputerów
-
-Aby inne komputery mogły drukować, nazwa `serwer-zpl` musi wskazywać na komputer z `server.exe`; najlepiej zrobić to w lokalnym DNS lub routerze, a jeśli to niemożliwe, przez wpis w pliku `hosts`.
-
-Przykład mapowania z dokumentacji:
-
-```txt
-192.168.2.107 serwer-zpl
-```
-
-To pozwala klientom używać stałego adresu `http://serwer-zpl:5000/print` i `http://serwer-zpl:5000/health`.
-
-## Pliki projektu
-
-| Plik | Opis |
-|---|---|
-| `server.exe` | Główny serwer drukowania.|
-| `START_SERWER.bat` | Prosty skrypt uruchamiający serwer.|
-| `config.json` | Ustawienia serwera i drukarki Zebra.|
-| `allowed_ips.json` | Lista dozwolonych adresów IP klientów.|
-| `logs` | Logi działania serwera.|
-
-## Uwagi operacyjne
-
-Najstabilniejsze działanie daje stały adres IP dla komputera-serwera oraz drukarki Zebra, a także używanie stałej nazwy `serwer-zpl` po stronie klientów.
